@@ -1,85 +1,63 @@
-# AstroBrief — Latest astro-ph submissions for 2026-12-11
+# AstroBrief — Latest astro-ph submissions for 2026-12-14
 
 Semantic ISM / star-formation screening: **SPECTER2 + domain evidence + local zero-shot NLI**.
 No paid model API is used.
 
-### Today: 5 recommended papers
-- Priority A: **0**
-- Priority B: **5**
-- Boundary C (archive only): **24**
-- Screened astro-ph candidates: **133**
-#### [B] Gentle feedback in M58: Jet-driven shocks couple efficiently to molecular gas
-- **Score:** 73.0  
-- **Topics:** turbulence, halo_cgm, molecular_clouds  
-- **Authors:** I. E. López, E. Bertola, P. Ogle, B. Sebastian, G. Chartas, M. V. Zanchettin, V. Reynaldi, M. Brusa, R. D. Baldi, F. Shi, S. Sotira, I. Ruffa  
-- **Subjects:** astro-ph.GA; astro-ph.HE  
-- **arXiv:** [https://arxiv.org/abs/2612.15689](https://arxiv.org/abs/2612.15689)  
-- **PDF:** [https://arxiv.org/pdf/2612.15689.pdf](https://arxiv.org/pdf/2612.15689.pdf)  
-- **Abstract:** $Context:$ Feedback models require active galactic nuclei (AGN) to transfer energy to the surrounding gas, but how this energy spreads across the phases of the interstellar medium is poorly known, especially in the low-accretion AGN that dominate the population. $Aims:$ We examine how the bubble inflated by the low-power jet of the low-accretion AGN in M58 transfers energy to each gas phase. $Methods:$ Using JWST, HST, ALMA, \textit{Chandra}, and VLA data, we modelled the bubble as a flattened ellipsoid ($1.6$\,$\times$\,$1.0$\,$\times$\,$0.5$\,kpc), estimated its hot-gas thermal energy, and measured the kinetic energy in non-rotational motions and turbulence across the ionised, warm, and cold molecular gas. We used previous shock-speed constraints to estimate the fraction of shock energy transferred to each phase. $Results:$ The bubble holds adiabatic 0.8\,keV gas with $1.6\times10^{55}$\,erg of thermal energy and a 35--70\,Myr cooling time, exceeding its 5--8\,Myr dynamical age. Its enthalpy is $\sim$0.5\% of the jet energy, and the gas pressure is 400 times too low to drive the observed shocks, which the jet must drive locally. In the central kiloparsec, each molecular phase stores four to five times the local hot-gas thermal energy as kinetic energy. Shocks transfer 20--35\% of their energy to each molecular phase but only 0.3\% to ionised gas. $Conclusions:$ Before escaping the disc, the jet deposits energy that stirs and heats the molecular gas rather than expelling it, matching simulations where jet-inflated bubbles shock dense disc gas away from the jet axis.
-
-#### [B] Probing the AME and PAH Connection via Multi-Frequency PCA
-- **Score:** 71.3  
-- **Topics:** turbulence, magnetic_fields, galactic_ism  
-- **Authors:** Elena de la Hoz, Alan Kogut, David T. Chuss, Danielle Sponseller, Dylan A. Wolf  
+### Today: 4 recommended papers
+- Priority A: **1**
+- Priority B: **3**
+- Boundary C (archive only): **11**
+- Screened astro-ph candidates: **102**
+#### [A] ATLASGAL-selected massive clumps in the inner Galaxy XII. Detection of multiply deuterated ammonia
+- **Score:** 77.0  
+- **Topics:** astrochemistry, massive_star_formation, molecular_clouds  
+- **Authors:** Survi Kumari, Agata Karska, Friedrich Wyrowski, Andrea Giannetti, James S. Urquhart, Arshia M. Jacob, Thushara Pillai, Peter Schilke  
 - **Subjects:** astro-ph.GA  
-- **arXiv:** [https://arxiv.org/abs/2612.15811](https://arxiv.org/abs/2612.15811)  
-- **PDF:** [https://arxiv.org/pdf/2612.15811.pdf](https://arxiv.org/pdf/2612.15811.pdf)  
-- **Abstract:** While Polycyclic Aromatic Hydrocarbons (PAHs) are leading candidates for the spinning dust carriers responsible for Anomalous Microwave Emission (AME), confirming this connection is observationally challenging because AME, PAHs, and thermal emission from large dust grains are largely co-located in the interstellar medium, leading to strong mutual correlations. In this work, we break these degeneracies by applying Principal Component Analysis (PCA) to multi-frequency maps from Haslam, WMAP, and Planck. Since PCA generates mutually orthogonal components, and thermal dust emission dominates in the millimeter regime, the primary component absorbs this emission, leaving the remaining components dust-uncorrelated. Using a parametric-to-PCA framework, we identify a dust-uncorrelated component dominated by AME. We find robust spatial correlations in the Galactic Plane ($\rho \geq 0.5$) among our PCA AME component, dust-uncorrelated SPHEREx PAH tracers, and a dust-uncorrelated Planck-derived AME tracer. This result is particularly compelling given that both our PCA-derived component and the Planck AME template contain residual contamination. The former from mathematical mixing inherent to PCA, and the latter from other low-frequency foregrounds, like the microwave Haze. Extending our analysis to dense molecular clouds from the Planck Galactic Cold Clumps catalog, we find that approximately 60% of the sources correlate more with the SPHEREx PAH tracer than with thermal dust, and around 89% if we only study sources with strong preference. Ultimately, we demonstrate that the observed correlation between AME and PAHs is independent of their individual strong correlations with large thermal dust grains, strongly favoring PAHs as the physical carriers of diffuse AME.
+- **arXiv:** [https://arxiv.org/abs/2612.18573](https://arxiv.org/abs/2612.18573)  
+- **PDF:** [https://arxiv.org/pdf/2612.18573.pdf](https://arxiv.org/pdf/2612.18573.pdf)  
+- **Abstract:** Detection of deuterated molecules toward significant samples of high-mass star-forming clumps opens up the opportunity to investigate their diagnostic value and to search for multiply deuterated species (NHD2 and ND3) to constrain the underlying chemistry. We aim to detect multiply deuterated ammonia and quantify the ammonia deuterium fractionation (D_frac) toward a representative sample of high-mass clumps in the inner Galaxy, and to search for trends with clump properties and evolutionary stages. We study APEX FLASH+ spectra of 16 high-mass clumps of various luminosities and evolutionary stages in the ortho- and para- lines of NH2D and NHD2 and the meta- line of ND3, at an angular resolution of ~19 arcsec (0.14 to 0.37 pc). All sixteen targets show emission in both ortho- and para-NH2D, four sources show additional ortho-NHD2 emission, and two show para-NHD2. All three deuterated isotopologues of ammonia, including meta-ND3, were detected for the first time toward one massive clump (G014.34-00.64). The column density ratio of NH2D to archival NH3 ranges from 0.03 to 0.68, with the highest values seen for protostellar/YSO clumps, and a sample mean of 0.22 +/- 0.05. The mean ratios NHD2/NH2D of 0.148 +/- 0.024 (three sources) and ND3/NHD2 of 0.011 +/- 0.005 (single source) are comparable with those in low-mass star-forming regions. D_frac of NH3 shows no statistically significant correlation with the luminosity-to-mass ratio, which traces evolutionary stage. The detections provide new constraints for astrochemical models of massive clumps. The absence of a strong correlation indicates that the fractionation is sensitive to local physical conditions and should be used with caution as an evolutionary tracer in high-mass environments.
 
-#### [B] The Flaring Molecular Cloud Disk of the Milky Way and Its Cloud-Motion Support: Insights from the MWISP Survey
-- **Score:** 68.5  
-- **Topics:** galactic_ism, halo_cgm, molecular_clouds  
-- **Authors:** Yan Sun, Xin Liu, Xin Zhou, Yang Su, Shaobo Zhang, Ji Yang, Xuepeng Chen, Qing-Zeng Yan, Shiyu Zhang, Xiangyu Ou, Ruiqi Dong, Yuan Li  
+#### [B] The ALMaQUEST Survey XVIII. A tight link between Balmer-decrement-derived optical depth and molecular gas: The role of a variable $α_{CO}$
+- **Score:** 68.6  
+- **Topics:** astrochemistry, molecular_clouds, galactic_ism  
+- **Authors:** Alice Concas, Sara L. Ellison, Lihwai Lin, Hsi-An Pan, Simone Bianchi, Edvige Corbelli, Leslie Hunt  
 - **Subjects:** astro-ph.GA  
-- **arXiv:** [https://arxiv.org/abs/2612.15977](https://arxiv.org/abs/2612.15977)  
-- **PDF:** [https://arxiv.org/pdf/2612.15977.pdf](https://arxiv.org/pdf/2612.15977.pdf)  
-- **Abstract:** We use a combined MWISP CO cloud catalog of 43,202 molecular clouds to measure the vertical thickness and cloud--cloud kinematics of the Galactic molecular disk over $R\simeq2$--20 kpc, excluding the uncertain interval $7<R<9$ kpc. The molecular-cloud layer thickens outward. Within $2<R<7$ kpc, the scale height increases from $\simeq13$ to $41$ pc and is described by an exponential scale length of $L_{\rm inner}=6.0^{+3.1}_{-0.2}$ kpc. Beyond the Solar circle, the molecular layer becomes substantially thicker, with a median scale height of $\simeq143$ pc over $9<R<20$ kpc and reaching $\simeq318$ pc at the largest measured radii; its flaring is described by an exponential scale length of $L_{\rm flare}=8.5^{+2.8}_{-1.0}$ kpc. The observed line-of-sight cloud--cloud velocity dispersions vary among regions but show no systematic increase with Galactocentric radius despite the strong outward flaring. Assuming isotropic random cloud--cloud motions and adopting $\sigma_z=5.0$ km$\,$s$^{\rm -1}$ as a fiducial value, the observed thickness implies a support-equivalent midplane density below the total McMillan (2017) midplane density over much of the outer disk.
+- **arXiv:** [https://arxiv.org/abs/2612.17538](https://arxiv.org/abs/2612.17538)  
+- **PDF:** [https://arxiv.org/pdf/2612.17538.pdf](https://arxiv.org/pdf/2612.17538.pdf)  
+- **Abstract:** The Balmer decrement is a widely available tracer of dust extinction that correlates with molecular gas surface density on kpc scales. However, molecular gas estimates from CO observations depend on the uncertain CO-to-H$_2$ conversion factor, $\alpha_{CO}$, which varies with local physical conditions. We investigate whether adopting a spatially varying $\alpha_{CO}$ strengthens the relation between Balmer-decrement-derived effective V-band optical depth ($\tau_V^{eff}$) and molecular gas surface density ($\Sigma_{mol}$) and whether this relation provides a more accurate empirical calibration for estimating molecular gas surface densities from optical spectroscopy alone on kpc scales. Using the ALMaQUEST survey, we derived $\tau_V^{eff}$ from the Balmer decrement and inferred $\Sigma_{mol}$ from CO(1-0) observations, using a spatially varying $\alpha_{CO}$ that depends on the local gas-phase metallicity and stellar surface density. We compared the resulting $\tau_V^{eff}$-$\Sigma_{mol}$ relation with that obtained assuming a constant Milky Way $\alpha_{CO}$. Adopting a variable $\alpha_{CO}$ yields a tighter $\tau_V^{eff}$-$\Sigma_{mol}$ relation, reducing the rms scatter from $0.30$ to $0.22$ dex. We derived a new resolved empirical calibration relating $\tau_V^{eff}$ to $\Sigma_{mol}$ and validated it using the independent EDGE-CALIFA survey, where it recovers $\Sigma_{mol}$ with a scatter of {$\sim0.18$} dex. $\tau_V^{eff}$ inferred from the Balmer decrement provides an accurate predictor of $\Sigma_{mol}$. Once calibrated, the resulting relation implicitly accounts for environmental variations in $\alpha_{CO}$ and provides $\Sigma_{mol}$ estimates without requiring metallicity or stellar surface density as additional inputs. It provides a practical empirical method for estimating spatially resolved $\Sigma_{mol}$ from optical spectroscopy, without requiring direct CO observations.
 
-#### [B] Detection of the aromatic molecule benzonitrile towards an accreting prestellar core
-- **Score:** 64.0  
-- **Topics:** astrochemistry, molecular_clouds, turbulence  
-- **Authors:** Samantha Scibelli, Paola Caselli, Ci Xue, Silvia Spezzano, Judit Ferrer Asensio, Andrés Megías, Izaskun Jiménez-Serra, Beatrice Kulterer, Anna Punanova, Danna Qasim, Giulia Perotti, Laurie Chu, Robin T. Garrod, Yancy Shirley, Anton I. Vasyunin, Yvonne Pendleton, Anthony Remijan, Brett McGuire  
-- **Subjects:** astro-ph.GA; astro-ph.EP; astro-ph.SR  
-- **arXiv:** [https://arxiv.org/abs/2612.15667](https://arxiv.org/abs/2612.15667)  
-- **PDF:** [https://arxiv.org/pdf/2612.15667.pdf](https://arxiv.org/pdf/2612.15667.pdf)  
-- **Abstract:** Benzonitrile (c-C$_6$H$_5$CN) serves as an observationally convenient proxy for benzene, the six-membered carbon ring that is a fundamental building block for polycyclic aromatic hydrocarbons. Despite previous detections of benzonitrile in cold dark clouds as well as the observed survival of polycyclic aromatic hydrocarbons in protoplanetary disks, the physical and chemical processes that bridge interstellar aromatic chemistry to Solar System scales represent a critical missing link in our understanding of molecular inheritance. Here we report on the discovery and characterization of benzonitrile towards an intermediate object, the dynamically evolved prestellar core L1544, from high-resolution observations with the 100-m Green Bank Telescope. The redshifted line profiles are kinematically associated with the southern hydrocarbon peak of L1544 and trace the accreting envelope surrounding the contracting core. Comparing benzonitrile abundances across sources reveals that the presence of aromatic chemistry is determined not by the evolutionary stage of the object itself but by the inventory of large carbon-chain molecules in the surrounding environment. We then hypothesize that this aromatic material probed in dark clouds may be directly incorporated into forming planetary systems through dynamical processes, such as accretion or infall, from core envelopes.
-
-#### [B] A close look at a colliding starburst pair at cosmic noon with ALMA and JWST. I. Smooth and compact gaseous disks with signs of starburst-driven feedback
-- **Score:** 61.3  
-- **Topics:** molecular_clouds, astrochemistry, galactic_ism  
-- **Authors:** Zhaoxuan Liu, John D. Silverman, Emanuele Daddi, Qinyue Fei, Daizhong Liu, Jérémy Fensch, Annagrazia Puglisi, Alvio Renzini, Andreas Faisst, Andrew J. Bunker, Qing-Hua Tan, Daichi Kashino, Crystal L. Martin, Jorryt Matthee, Mark Sargent, Xuheng Ding, Seiji Fujimoto, Zeyu Gao, Boris S. Kalita, Jeyhan S. Kartaltepe, Amir H. Khoram, Wenke Ren, Giulia Rodighiero, Wiphu Rujopakarn, Kartik Sheth, Takumi S. Tanaka, Francesco Valentino, Chenghao Zhu, Franziska Bruckmann  
+#### [B] Deep H$α$ imaging of Stephan's Quintet: Extended Diffuse Ionized Gas in the Compact Galaxy Group
+- **Score:** 68.6  
+- **Topics:** astrochemistry, atomic_ism, molecular_clouds  
+- **Authors:** Michitoshi Yoshida, Masafumi Yagi, Yutaka Komiyama  
 - **Subjects:** astro-ph.GA  
-- **arXiv:** [https://arxiv.org/abs/2612.17218](https://arxiv.org/abs/2612.17218)  
-- **PDF:** [https://arxiv.org/pdf/2612.17218.pdf](https://arxiv.org/pdf/2612.17218.pdf)  
-- **Abstract:** Major mergers are expected to trigger starbursts and accelerate galaxy mass assembly, yet their spatially resolved effects and the mechanisms triggering starbursts at z>1 remain poorly understood. We investigate the gas, dust, and stars in PACS-787, a major-merger-induced double starburst in COSMOS at z=1.525, to study bulges, disks, and feedback following the first passage. We combine high-resolution ALMA and JWST/NIRCam imaging down to 0.035 arcsec (300 pc at z=1.5) to derive stellar and gas masses, sizes, Sersic indices, dust properties, and molecular gas kinematics. CO (J=5-4) maps spatially resolved gas distributions and velocity fields, while VLA data trace past AGN activity. We model the far-infrared dust continuum to explore the integrated dust and gas properties using their CO (J=5-4) flux ratio to help deblend the emission. The system exhibits obscured starbursting nuclei, unobscured tidal features, clumps, a stellar bridge, and diffuse stripped components potentially tracing early stellar halo formation. Both galaxies host compact and smooth star-forming regions embedded in rotating gaseous disks that have survived the first passage. In the eastern galaxy, paired non-circular molecular components and additional line wings favor a bipolar outflow, demonstrating possible strong feedback coexisting with efficient, centrally concentrated star formation. Radio jets about 20 kpc from the pair indicate past AGN activity, yet no significant AGN contribution is seen in the radio and far-infrared regime in the current starburst phase. PACS-787 demonstrates that a colliding gas-rich massive major merger at cosmic noon can lead to compact bulges forming within intact disks, outflows accompanying efficient star formation, and stripped stars building diffuse halos, while AGN feedback appears to limit the larger-scale gas accretion rather than directly regulating the starburst.
+- **arXiv:** [https://arxiv.org/abs/2612.17874](https://arxiv.org/abs/2612.17874)  
+- **PDF:** [https://arxiv.org/pdf/2612.17874.pdf](https://arxiv.org/pdf/2612.17874.pdf)  
+- **Abstract:** We present deep Subaru/Suprime-Cam H$\alpha$+[NII], $B$-band, and $R_{\rm C}$-band imaging of Stephan's Quintet (HCG~92), providing a wide-field view of the warm ionized gas associated with the compact galaxy group. The observations reveal that the well-known shock ridge, the bridge connecting NGC~7319 and the ridge, the prominent star-forming regions, SQ-A and SQ-B, and numerous compact star-forming knots are embedded within a much larger network of diffuse and filamentary ionized gas. Several ionized gas clouds and knots coincide with blue stellar populations seen in the $B-R_{\rm C}$ color maps, indicating ongoing star formation within stripped gas complexes. We confirm a close spatial correspondence between the ionized gas and molecular gas traced by ALMA. The faint H$\alpha$ emission closely follows the distribution of warm H$_2$ and diffuse X-ray emission, including regions well beyond the brightest shock features. These correlations indicate that ionized, molecular, and hot gas components coexist throughout much of the intragroup medium. The total H$\alpha$ luminosity of the ionized structure, excluding the central region of NGC~7319, is estimated to be $9.2 \times 10^{41}$ erg~s$^{-1}$. Broadband imaging further reveals detailed stellar structures, including tidal tails, spurs, shells, and color variations associated with different stellar populations.
+
+#### [B] MeerKAT's discovery of a radio emitting bubble around the pulsating ULX NGC 1313 X-2
+- **Score:** 66.4  
+- **Topics:** molecular_clouds, turbulence, galactic_ism  
+- **Authors:** C. Salvaggio, S. E. Motta, I. Mariani, R. Soria, P. Atri, R. P. Fender, A. Belfiore, A. Wolter, C. Pinto, R. Amato, E. Ambrosi, S. Caserta, M. Imbrogno  
+- **Subjects:** astro-ph.HE  
+- **arXiv:** [https://arxiv.org/abs/2612.18515](https://arxiv.org/abs/2612.18515)  
+- **PDF:** [https://arxiv.org/pdf/2612.18515.pdf](https://arxiv.org/pdf/2612.18515.pdf)  
+- **Abstract:** Context. Huge extended structures, emitting in optical, radio, or X-rays, are observed around some ultraluminous X-ray sources (ULXs). Most of them are consistent with shock-ionised bubbles, originating from the interaction of powerful outflows with the surrounding environment. Aims. Here, we present the first detection of a radio bubble around the pulsating ULX NGC 1313 X-2. Methods. We detected the bubble thanks to the analysis of an archival MeerKAT dataset. We characterised the bubble morphology and applied two different methods (the standard bubble theory and a self-similar jet model) to estimate the feedback of the ULX on its environment and the bubble age. Results. The bubble emission is most-likely dominated by thin synchrotron emission. A bright hotspot region is visible in the bubble, which we suggest to originate from the site where the outflows impact the interstellar medium (ISM), causing enhanced radio emission. The mechanical power, needed to form the observed extended structure, is of the order of 10^(37-38) erg/s or 10^(39) erg/s, depending on the outflow nature, respectively, a collimated jet or a larger opening angle wind. We estimated the bubble age to be of a few Myr, consistent with the ages found in other ULX bubbles. Conclusions. The bubble around NGC 1313 X-2 contains a large amount of energy, comparable with the energy in the Galactic structures around accreting black holes. Bubbles are important to understand ULX feedback on the surrounding ISM, especially considered that many are powered by neutron stars. Only a small sample of bubbles have been studied in the radio, thus, given also the strong dependence on models and assumptions when quantifying the ULX output, it is important to extend such studies to more sources.
 
 
-Generated by AstroBrief on 2026-12-11.
+Generated by AstroBrief on 2026-12-14.
 
 
 ### Boundary candidates (C; not emailed as recommendations)
 
-- **A cold gas pocket enriched by early massive stars in the outskirts of a massive halo** — `astrochemistry` — [2612.15664](https://arxiv.org/abs/2612.15664)
-- **Testing Milky Way Satellite Candidates Identified in Legacy Surveys Imaging with Gaia DR4 Proper Motions** — `astrochemistry` — [2612.17300](https://arxiv.org/abs/2612.17300)
-- **The Cosmic Ultraviolet Baryon Survey (CUBS) XI: Enriched multi-phase gas beyond the virial radius of a $\log M_\star/M_\odot \approx 8.4$ dwarf galaxy at $z=0.57$** — `astrochemistry` — [2612.15675](https://arxiv.org/abs/2612.15675)
-- **Tidally induced chemical loops during interactions and mergers** — `astrochemistry` — [2612.15788](https://arxiv.org/abs/2612.15788)
-- **Following the blast: the impact of resolved supernovae on the ISM of high-redshift galaxies in the VESTRAL simulations** — `halo_cgm` — [2612.15649](https://arxiv.org/abs/2612.15649)
-- **The Circumbinary Disk of HD 34700A: III. Methanol and formaldehyde line detections** — `molecular_clouds` — [2612.17295](https://arxiv.org/abs/2612.17295)
-- **From Detection to Inference: Dust, Selection Effects, and Multiphase Gas in Dusty Star-Forming Galaxies** — `astrochemistry` — [2612.16387](https://arxiv.org/abs/2612.16387)
-- **Fullerenes in Orion with HEFE: Evidence for Top-Down Formation from Polycyclic Aromatic Hydrocarbons** — `astrochemistry` — [2612.16267](https://arxiv.org/abs/2612.16267)
-- **The impact of void-centric distance on galaxy evolution** — `astrochemistry` — [2612.15660](https://arxiv.org/abs/2612.15660)
-- **Anisotropic escape of ultraviolet radiation from young star clusters in the local Universe** — `galactic_ism` — [2612.16527](https://arxiv.org/abs/2612.16527)
-- **The near infrared SED of young star clusters in the FEAST galaxies: an overview from SLUG** — `astrochemistry` — [2612.16524](https://arxiv.org/abs/2612.16524)
-- **The Cooling Curve is All You Need: An Effective Framework for Weakly Dissipative Self-Interacting Dark Matter and Dissipation-Accelerated Core Collapse** — `ism_methods` — [2612.15647](https://arxiv.org/abs/2612.15647)
-- **Statistical Properties of Ion-scale Current Sheets Embedded within Heliospheric Current Sheets Near the Sun** — `magnetic_fields` — [2612.16023](https://arxiv.org/abs/2612.16023)
-- **Wide ultracool companions to white dwarfs in Euclid DR1** — `astrochemistry` — [2612.17138](https://arxiv.org/abs/2612.17138)
-- **Gravitational redshift analysis in galaxy clusters with GRAGAS** — `halo_cgm` — [2612.15641](https://arxiv.org/abs/2612.15641)
-- **Galactic Center constraints disfavor resonant annihilation as the origin of the 20 GeV halo excess** — `astrochemistry` — [2612.15760](https://arxiv.org/abs/2612.15760)
-- **The Fermi 20 GeV Excess Does Not Trace Dark Matter Annihilation** — `astrochemistry` — [2612.15648](https://arxiv.org/abs/2612.15648)
-- **Deep H$α$ Imaging Survey of IC 348 with the Hubble Space Telescope: II. Demographics of Accreting Protoplanets on Wide Orbits** — `astrochemistry` — [2612.15691](https://arxiv.org/abs/2612.15691)
-- **The inner gaseous disc of the massive young stellar object M8E IR: spatially resolved Br$γ$, Na I, and CO emission with VLTI** — `astrochemistry` — [2612.16995](https://arxiv.org/abs/2612.16995)
-- **Cosmic Magnetogenesis from Population III.1 Flash Induction** — `halo_cgm` — [2612.17327](https://arxiv.org/abs/2612.17327)
-- **Phase-Space Shells from the Milky Way's Last Major Merger** — `halo_cgm` — [2612.17249](https://arxiv.org/abs/2612.17249)
-- **Star cluster initial mass functions and mass fractions above $z\approx 1$** — `astrochemistry` — [2612.17017](https://arxiv.org/abs/2612.17017)
-- **Dual AGNs from Supermassive Black Hole Pairs in Horizon Run 5** — `astrochemistry` — [2612.15611](https://arxiv.org/abs/2612.15611)
-- **Bridging Imaging and Spectroscopy: A Probabilistic Multi-Modal Framework for Galaxy Property Inference** — `astrochemistry` — [2612.15637](https://arxiv.org/abs/2612.15637)
+- **A multi-tracer view of the cold ISM: dust, CO, and [CI] in dusty star-forming galaxies at cosmic noon** — `astrochemistry` — [2612.18658](https://arxiv.org/abs/2612.18658)
+- **CO and [CI] ladders in $z\sim 1.5$ star-forming galaxies: Molecular gas excitation and its connection to star formation activity** — `astrochemistry` — [2612.17548](https://arxiv.org/abs/2612.17548)
+- **The non-thermal pressure profile of the Perseus cluster** — `turbulence` — [2612.18097](https://arxiv.org/abs/2612.18097)
+- **Large-scale metal enrichment by reionization-era dwarf galaxies in the VESTRAL simulation** — `halo_cgm` — [2612.17543](https://arxiv.org/abs/2612.17543)
+- **SCARF: Simulating clustered star formation in the early galaxies** — `astrochemistry` — [2612.18904](https://arxiv.org/abs/2612.18904)
+- **Are Gaia Dormant Black Holes Really Dormant?** — `massive_star_formation` — [2612.18671](https://arxiv.org/abs/2612.18671)
+- **The HI mass function and overdensity across the obscured part of the Vela Supercluster** — `turbulence` — [2612.17640](https://arxiv.org/abs/2612.17640)
+- **First detection of the pure rotational spectrum of CH$_3^+$ from JWST/MIRI observations of HH 168** — `molecular_clouds` — [2612.17528](https://arxiv.org/abs/2612.17528)
+- **The Spectra Pointer: A Pointer Database for Stellar Spectroscopy** — `astrochemistry` — [2612.18986](https://arxiv.org/abs/2612.18986)
+- **Support for structure near $20\,M_\odot$ and $60\,M_\odot$ in the GWTC-5.0 binary black hole primary-mass distribution with two independent flexible analyses** — `turbulence` — [2612.19004](https://arxiv.org/abs/2612.19004)
+- **Global Structure of the Compact Binary Population: The Twin and Mixed Sequences** — `turbulence` — [2612.18858](https://arxiv.org/abs/2612.18858)

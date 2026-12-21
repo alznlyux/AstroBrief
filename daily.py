@@ -9,7 +9,7 @@ import os
 import pathlib
 import re
 
-from arxiv_batch import fetch_daily_papers
+from arxiv_batch import fetch_daily_papers, fetch_historical_papers
 from email_ui import send_email
 from github_issue import make_github_issue
 from semantic_daily import apply_final_scope_guard, build_reports
@@ -35,12 +35,19 @@ def _smtp_is_configured() -> bool:
     return all(os.environ.get(name, "").strip() for name in required)
 
 
-def main(token: str, force: bool = False) -> None:
+def main(token: str, force: bool = False, batch_date_override: str = "", expected_count: int = 0) -> None:
     # Always resolve arXiv's real public announcement batch first. Deduplication
     # is tied to that batch, not to a UTC submission timestamp or workflow date.
     # This is important around weekends, holidays, moderation delays, cross-lists,
     # delayed announcements, and US daylight-saving-time transitions.
-    issue_title, papers = fetch_daily_papers()
+    if batch_date_override:
+        batch_date_override = dt.date.fromisoformat(batch_date_override).isoformat()
+        if (pathlib.Path("state") / f"arxiv-{batch_date_override}.sent").exists() and not force:
+            print(f"[SKIP] AstroBrief already sent for {batch_date_override}")
+            return
+        issue_title, papers = fetch_historical_papers(batch_date_override, expected_count)
+    else:
+        issue_title, papers = fetch_daily_papers()
     batch_date = _extract_batch_date(issue_title)
 
     state_dir = pathlib.Path("state")
@@ -64,9 +71,11 @@ def main(token: str, force: bool = False) -> None:
     brief_dir.mkdir(exist_ok=True)
     score_dir.mkdir(exist_ok=True)
 
-    (brief_dir / f"{run_date}.md").write_text(full_report, encoding="utf-8")
-    pathlib.Path("LATEST.md").write_text(full_report, encoding="utf-8")
-    (score_dir / f"{run_date}.json").write_text(
+    archive_date = batch_date if batch_date_override else run_date
+    (brief_dir / f"{archive_date}.md").write_text(full_report, encoding="utf-8")
+    if not batch_date_override:
+        pathlib.Path("LATEST.md").write_text(full_report, encoding="utf-8")
+    (score_dir / f"{archive_date}.json").write_text(
         json.dumps(
             {
                 "run_date": run_date,
@@ -126,5 +135,7 @@ if __name__ == "__main__":
         action="store_true",
         help="Run even if the retrieved arXiv batch already has a sent marker.",
     )
+    parser.add_argument("--batch-date", default="", help="Recover a recent historical announcement (YYYY-MM-DD).")
+    parser.add_argument("--expected-count", type=int, default=0, help="Expected complete candidate count for backfill.")
     args = parser.parse_args()
-    main(args.token, force=args.force)
+    main(args.token, force=args.force, batch_date_override=args.batch_date, expected_count=args.expected_count)

@@ -7,6 +7,7 @@ from arxiv_batch import (
     fetch_announcement_page,
     parse_announcement_manifest,
     parse_announcement_page,
+    parse_recent_manifest,
 )
 
 
@@ -151,7 +152,28 @@ def test_live_announcement_page() -> None:
     )
 
 
+def test_recent_manifest() -> None:
+    html = """
+    <div id="content"><h3>Mon, 21 Dec 2026 (showing 1 of 1 entries )</h3>
+    <dl><dt><a href="/abs/2612.30000">arXiv</a></dt></dl>
+    <h3>Fri, 18 Dec 2026 (showing 2 of 2 entries )</h3>
+    <dl><dt><a href="/abs/2612.29000">arXiv</a></dt>
+    <dt><a href="/abs/2612.28000v2">arXiv</a></dt></dl>
+    <h3>Thu, 17 Dec 2026 (showing 1 of 1 entries )</h3>
+    <dl><dt><a href="/abs/2612.27000">arXiv</a></dt></dl></div>
+    """
+    assert parse_recent_manifest(html, "2026-12-18") == ["2612.29000", "2612.28000"]
+    for bad in (html.replace("2 of 2", "2 of 3"), html.replace("2612.28000v2", "2612.29000")):
+        try:
+            parse_recent_manifest(bad, "2026-12-18")
+        except RuntimeError:
+            pass
+        else:
+            raise AssertionError("Incomplete or duplicate recent manifest must fail closed")
+
+
 def main() -> None:
+    test_recent_manifest()
     test_arxiv_id_href_variants()
     test_complete_announcement_page()
     test_page_without_replacements()

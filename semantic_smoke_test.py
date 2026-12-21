@@ -147,6 +147,8 @@ def test_semantic_scope() -> None:
     assert by_id["test.0006"]["priority"] in {"A", "B"}, by_id["test.0006"]
     assert by_id["test.0007"]["priority"] in {"C", "SKIP"}, by_id["test.0007"]
     assert summary["candidate_count"] == 7
+    # Ensure this regression test exercises the actual DeBERTa NLI path.
+    assert summary["nli_evaluated"] > 0, summary
 
 
 def test_email_ui() -> None:

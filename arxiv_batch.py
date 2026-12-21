@@ -310,3 +310,105 @@ def fetch_daily_papers() -> tuple[str, list[dict]]:
     issue_title = f"Latest astro-ph submissions for {batch_date}"
     print(f"[INFO] Parsed complete listing metadata for all {len(papers)} candidates")
     return issue_title, papers
+
+
+def parse_recent_manifest(html: str, batch_date: str) -> list[str]:
+    """Read one complete announcement day (new + cross-lists) from /recent."""
+    target = dt.date.fromisoformat(batch_date)
+    soup = BeautifulSoup(html, "html.parser")
+    content = soup.find("div", id="content") or soup
+    active = False
+    total = None
+    ids = []
+    for node in content.find_all(["h3", "dt"]):
+        if node.name == "h3":
+            heading = _clean(node.get_text(" ", strip=True))
+            match = re.match(r"^(\w{3}, \d{1,2} \w{3} \d{4})\s*\((.*?)\)$", heading)
+            if not match:
+                continue
+            day = dt.datetime.strptime(match.group(1), "%a, %d %b %Y").date()
+            if active:
+                break
+            if day == target:
+                counts = re.search(r"showing\s+(\d+)\s+of\s+(\d+)\s+entries", match.group(2))
+                if not counts or counts[1] != counts[2] or int(counts[2]) < 1:
+                    raise RuntimeError(f"Incomplete recent listing: {heading}")
+                total = int(counts[2])
+                active = True
+        elif active:
+            paper_id = next(
+                (pid for link in node.find_all("a", href=True)
+                 if (pid := _extract_arxiv_id_from_href(str(link["href"])))),
+                None,
+            )
+            if not paper_id:
+                raise RuntimeError("Recent listing contains an unrecognized paper ID")
+            ids.append(paper_id)
+    if total is None or len(ids) != total or len(set(ids)) != total:
+        raise RuntimeError(f"Missing or incomplete recent batch {batch_date}: expected {total}, found {len(ids)}")
+    return ids
+
+
+def fetch_historical_papers(batch_date: str, expected_count: int) -> tuple[str, list[dict]]:
+    """Recover a recent announcement by exact IDs, never by submission date."""
+    import time
+    import xml.etree.ElementTree as ET
+
+    if expected_count < 1:
+        raise ValueError("A positive expected candidate count is required for backfill")
+    headers = {"User-Agent": _user_agent()}
+    response = requests.get("https://arxiv.org/list/astro-ph/recent",
+                            params={"show": 2000}, headers=headers, timeout=120)
+    response.raise_for_status()
+    ids = parse_recent_manifest(response.text, batch_date)
+    if len(ids) != expected_count:
+        raise RuntimeError(f"Backfill count mismatch: expected {expected_count}, got {len(ids)}")
+    print(f"[INFO] Recovered announcement manifest {batch_date}: {len(ids)} IDs")
+    atom = "{http://www.w3.org/2005/Atom}"
+    arxiv = "{http://arxiv.org/schemas/atom}"
+    by_id = {}
+    for start in range(0, len(ids), 40):
+        chunk = ids[start:start + 40]
+        if start:
+            time.sleep(3.1)
+        for attempt in range(3):
+            response = requests.get(
+                "https://export.arxiv.org/api/query",
+                params={"id_list": ",".join(chunk), "max_results": len(chunk)},
+                headers=headers, timeout=120,
+            )
+            if response.status_code not in (429, 500, 502, 503, 504) or attempt == 2:
+                response.raise_for_status()
+                break
+            time.sleep(15 * (attempt + 1))
+        root = ET.fromstring(response.content)
+        received = {}
+        for entry in root.findall(f"{atom}entry"):
+            raw = _clean(entry.findtext(f"{atom}id", default=""))
+            paper_id = _extract_arxiv_id_from_href(raw)
+            if paper_id not in chunk or paper_id in received:
+                raise RuntimeError(f"Unexpected or duplicate API ID: {raw}")
+            title = _clean(entry.findtext(f"{atom}title", default=""))
+            abstract = _clean(entry.findtext(f"{atom}summary", default=""))
+            authors = [_clean(node.findtext(f"{atom}name", default=""))
+                       for node in entry.findall(f"{atom}author")]
+            categories = [node.get("term", "") for node in entry.findall(f"{atom}category")]
+            primary_node = entry.find(f"{arxiv}primary_category")
+            primary = primary_node.get("term", "") if primary_node is not None else ""
+            if not (title and abstract and authors and all(authors) and primary
+                    and primary in categories and all(categories)
+                    and any(cat == "astro-ph" or cat.startswith("astro-ph.") for cat in categories)):
+                raise RuntimeError(f"Incomplete historical metadata for {paper_id}")
+            ordered = [primary] + [cat for cat in categories if cat != primary]
+            received[paper_id] = {
+                "id": paper_id, "title": title, "authors": authors,
+                "subjects": "; ".join(ordered), "categories": ordered,
+                "primary_category": primary, "abstract": abstract,
+                "main_page": f"https://arxiv.org/abs/{paper_id}",
+                "pdf": f"https://arxiv.org/pdf/{paper_id}.pdf",
+            }
+        if set(received) != set(chunk):
+            raise RuntimeError(f"Missing historical metadata IDs: {sorted(set(chunk) - set(received))}")
+        by_id.update(received)
+    print(f"[OK] Recovered complete metadata for {len(by_id)} papers")
+    return f"Latest astro-ph submissions for {batch_date}", [by_id[pid] for pid in ids]

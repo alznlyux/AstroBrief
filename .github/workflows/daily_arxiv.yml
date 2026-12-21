@@ -17,6 +17,16 @@ on:
         required: false
         default: false
         type: boolean
+      batch_date:
+        description: 'Historical announcement date (YYYY-MM-DD); blank = current daily batch'
+        required: false
+        default: ''
+        type: string
+      expected_count:
+        description: 'Required exact candidate count for historical backfill'
+        required: false
+        default: '0'
+        type: string
 
 # Serialize server-triggered, manual, and emergency-fallback runs so only one can
 # reach the mail-sending section at a time.
@@ -62,12 +72,16 @@ jobs:
           SMTP_FROM: ${{ secrets.SMTP_FROM }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           ASTROBRIEF_CONTACT: ${{ vars.ASTROBRIEF_CONTACT }}
+          BATCH_DATE: ${{ inputs.batch_date }}
+          EXPECTED_COUNT: ${{ inputs.expected_count }}
+          FORCE_RUN: ${{ inputs.force }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then
-            python daily.py -t "${{ github.token }}" --force
-          else
-            python daily.py -t "${{ github.token }}"
+          args=()
+          if [[ "$FORCE_RUN" == "true" ]]; then args+=(--force); fi
+          if [[ -n "$BATCH_DATE" ]]; then
+            args+=(--batch-date "$BATCH_DATE" --expected-count "$EXPECTED_COUNT")
           fi
+          python daily.py -t "$TOKEN" "${args[@]}"
 
       - name: Commit generated briefs and send state
         if: always()

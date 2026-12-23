@@ -5,10 +5,10 @@ on:
   # workflow_dispatch.  Keep one deliberately late GitHub-native schedule only
   # as an emergency fallback in case the external trigger/token/server fails.
   schedule:
-    # Weekdays, Beijing 14:00 (UTC 06:00).  This stays after the server's
-    # DST-aware polling window, which may extend as late as Beijing 13:55 in EST.
-    # The batch-date sent marker prevents duplicate mail when the server-triggered
-    # run has already succeeded.
+    # Weekdays, Beijing 14:00 (UTC 06:00).  The server may continue polling
+    # after this fallback when arXiv announcements are delayed.  The shared
+    # concurrency group and latest-main checkout keep queued runs serialized and
+    # ensure each run sees the newest batch-date sent marker.
     - cron: '0 6 * * 1-5'
   workflow_dispatch:
     inputs:
@@ -42,8 +42,10 @@ jobs:
       issues: write
 
     steps:
-      - name: Checkout
+      - name: Checkout latest main
         uses: actions/checkout@v5
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v6
